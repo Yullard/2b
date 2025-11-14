@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bubble Sort Program</title>
+</head>
+<body>
+    <h2>Bubble Sort (Ascending/Descending)</h2>
+
+    <form method="post">
+        <label>Enter integers (comma-separated):</label><br>
+        <input type="text" name="numbers" required><br><br>
+
+        <label>Choose sort order:</label><br>
+        <input type="radio" name="order" value="asc" checked> Ascending
+        <input type="radio" name="order" value="desc"> Descending<br><br>
+
+        <input type="submit" value="Sort Array">
+    </form>
+
+    <hr>
+
+    <?php
+
+    function bubbleSort($arr, $order) {
+        $n = count($arr);
+        $swapCount = 0;
+
+        for ($i = 0; $i < $n - 1; $i++) {
+            $swapped = false;
+
+            for ($j = 0; $j < $n - $i - 1; $j++) {
+
+                $shouldSwap = ($order === "asc" && $arr[$j] > $arr[$j + 1]) ||
+                              ($order === "desc" && $arr[$j] < $arr[$j + 1]);
+
+                if ($shouldSwap) {
+                    $temp = $arr[$j];
+                    $arr[$j] = $arr[$j + 1];
+                    $arr[$j + 1] = $temp;
+
+                    $swapCount++;
+                    $swapped = true;
+                }
+            }
+
+         
+            if (!$swapped) {
+                break;
+            }
+        }
+
+        return array($arr, $swapCount);
+    }
+
+    if ($_SERVER["REQUEST_METHOD"] == "POST") {
+
+       
+        $rawInput = trim($_POST["numbers"]);
+        $items = array_map('trim', explode(',', $rawInput));
+
+        foreach ($items as $item) {
+            if (!is_numeric($item)) {
+                echo "<h3 style='color:red;'>Error: Please enter numbers only.</h3>";
+                exit;
